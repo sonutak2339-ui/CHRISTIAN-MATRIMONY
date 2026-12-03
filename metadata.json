@@ -1,0 +1,6 @@
+{
+  "name": "GraceMatch",
+  "description": "Christian Matrimony & Family Connect app to discover profiles by denomination, city, and age, create a profile, and send interests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

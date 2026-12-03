@@ -1,0 +1,125 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDenomination(denom) {
+      return denom in ['Catholic', 'Protestant', 'Pentecostal', 'CSI / CNI'];
+    }
+
+    function isValidBaptized(status) {
+      return status in ['Yes', 'No'];
+    }
+
+    function isValidMatrimonyProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+             data.age is int && data.age >= 21 && data.age <= 75 &&
+             isValidDenomination(data.denomination) &&
+             data.church is string && data.church.size() >= 2 && data.church.size() <= 100 &&
+             isValidBaptized(data.baptized) &&
+             data.city is string && data.city.size() >= 2 && data.city.size() <= 60 &&
+             data.profession is string && data.profession.size() >= 2 && data.profession.size() <= 80 &&
+             data.about is string && data.about.size() <= 500 &&
+             data.verified is bool &&
+             data.published is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSentInterest(data, interestId) {
+      return data.targetProfileId is string &&
+             data.targetProfileId == interestId &&
+             isValidId(data.targetProfileId) &&
+             data.targetName is string && data.targetName.size() >= 1 && data.targetName.size() <= 80 &&
+             data.targetDenomination is string && data.targetDenomination.size() >= 1 && data.targetDenomination.size() <= 40 &&
+             data.targetCity is string && data.targetCity.size() >= 1 && data.targetCity.size() <= 60 &&
+             data.targetChurch is string && data.targetChurch.size() >= 1 && data.targetChurch.size() <= 100 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /profiles/{profileId} {
+      allow get: if isSignedIn() &&
+                    isValidId(profileId) &&
+                    (existing().published == true || existing().userId == request.auth.uid);
+
+      allow list: if isSignedIn() &&
+                     (existing().published == true || existing().userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(profileId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'age', 'denomination', 'church',
+                         'baptized', 'city', 'profession', 'about',
+                         'verified', 'published', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'age', 'denomination', 'church',
+                         'baptized', 'city', 'profession', 'about',
+                         'verified', 'published', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().verified == false &&
+                       incoming().published == true &&
+                       isValidMatrimonyProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(profileId) &&
+                       existing().userId == request.auth.uid &&
+                       isValidMatrimonyProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().verified == existing().verified &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'age', 'denomination', 'church',
+                         'baptized', 'city', 'profession', 'about',
+                         'published', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() &&
+                       isValidId(profileId) &&
+                       existing().userId == request.auth.uid;
+    }
+
+    match /users/{userId}/interests/{interestId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(interestId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(interestId) &&
+                       incoming().keys().hasAll([
+                         'targetProfileId', 'targetName', 'targetDenomination',
+                         'targetCity', 'targetChurch', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'targetProfileId', 'targetName', 'targetDenomination',
+                         'targetCity', 'targetChurch', 'createdAt'
+                       ]) &&
+                       isValidSentInterest(incoming(), interestId);
+
+      allow update: if false;
+
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(interestId);
+    }
+  }
+}

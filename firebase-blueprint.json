@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "MatrimonyProfile": {
+      "title": "MatrimonyProfile",
+      "description": "A community matrimony profile published by a signed-in user for family connect and match discovery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the candidate (2 to 80 characters)."
+        },
+        "age": {
+          "type": "integer",
+          "description": "Candidate age in years (21 to 75)."
+        },
+        "denomination": {
+          "type": "string",
+          "enum": ["Catholic", "Protestant", "Pentecostal", "CSI / CNI"],
+          "description": "Christian denomination."
+        },
+        "church": {
+          "type": "string",
+          "description": "Home church or parish name (2 to 100 characters)."
+        },
+        "baptized": {
+          "type": "string",
+          "enum": ["Yes", "No"],
+          "description": "Baptism status."
+        },
+        "city": {
+          "type": "string",
+          "description": "City or state of residence (2 to 60 characters)."
+        },
+        "profession": {
+          "type": "string",
+          "description": "Profession or education (2 to 80 characters)."
+        },
+        "about": {
+          "type": "string",
+          "description": "Short family values and bio summary (up to 500 characters)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "System-verified ID badge status. Client-created documents must initialize to false."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the profile is visible in the community directory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and updates."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "age",
+        "denomination",
+        "church",
+        "baptized",
+        "city",
+        "profession",
+        "about",
+        "verified",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SentInterest": {
+      "title": "SentInterest",
+      "description": "An interest sent by the authenticated user toward a matrimony profile.",
+      "type": "object",
+      "properties": {
+        "targetProfileId": {
+          "type": "string",
+          "description": "Identifier of the target matrimony profile matching the document ID."
+        },
+        "targetName": {
+          "type": "string",
+          "description": "Snapshot of the recipient's display name."
+        },
+        "targetDenomination": {
+          "type": "string",
+          "description": "Snapshot of the recipient's denomination."
+        },
+        "targetCity": {
+          "type": "string",
+          "description": "Snapshot of the recipient's city."
+        },
+        "targetChurch": {
+          "type": "string",
+          "description": "Snapshot of the recipient's church or parish."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when interest is sent."
+        }
+      },
+      "required": [
+        "targetProfileId",
+        "targetName",
+        "targetDenomination",
+        "targetCity",
+        "targetChurch",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/MatrimonyProfile"
+      },
+      "description": "Community matrimony profiles published by users."
+    },
+    "/users/{userId}/interests/{interestId}": {
+      "schema": {
+        "$ref": "#/entities/SentInterest"
+      },
+      "description": "Private list of interests sent by the user."
+    }
+  }
+}
