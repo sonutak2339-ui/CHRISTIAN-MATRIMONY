@@ -1,1745 +1,334 @@
-```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GraceMatch — Christian Matrimony | क्रिश्चियन मैट्रिमोनी</title>
-  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <title>GraceConnect — Christian Matrimony</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Google Fonts: Noto Sans Devanagari, Inter, and Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    // Configure custom brand palette and typography for GraceMatch
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-          },
-          colors: {
-            grace: {
-              burgundy: '#9B1B30',
-              darkBurgundy: '#7A1324',
-              gold: '#C59B27',
-              lightGold: '#FBF5E6',
-              cream: '#FDFBF7',
-              pastorBg: '#F0FDF4',
-              pastorBorder: '#BBF7D0',
-            },
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    /* Base page background and smooth tap behavior */
     body {
-      background-color: #FDFBF7;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
-    /* Hide horizontal scrollbars on quick filter strips while preserving scroll */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Strict CSS privacy protection for locked member phone numbers */
-    .member-phone-blurred {
-      filter: blur(5px);
-      -webkit-filter: blur(5px);
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      pointer-events: none;
-      transition: filter 0.3s ease;
-    }
-
-    /* Clear phone rendering once mutual interest is accepted / unlocked */
-    .member-phone-unlocked {
-      filter: blur(0px);
-      -webkit-filter: blur(0px);
-      user-select: text;
-      -webkit-user-select: text;
-      pointer-events: auto;
-      transition: filter 0.3s ease;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
   </style>
 </head>
-<body class="text-gray-900 antialiased selection:bg-rose-100 selection:text-rose-900">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ===================================================================== -->
-  <!-- TOP STICKY HEADER (SHAADI.COM-INSPIRED CHRISTIAN MATRIMONY NAVBAR)    -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-2xs">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-      <div class="flex items-center justify-between gap-2 sm:gap-4">
-        <!-- Brand Logo & Bilingual Identity -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-grace-burgundy to-[#C22B45] text-white flex items-center justify-center shadow-md shrink-0">
-            <!-- Christian Cross & Covenant Emblem SVG -->
-            <svg class="w-6 h-6 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M7 8h10" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="font-serif text-lg sm:text-2xl font-extrabold text-grace-burgundy tracking-tight truncate">
-                GraceMatch
-              </h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-grace-lightGold text-amber-900 border border-amber-300">
-                Christian Matrimony
-              </span>
-            </div>
-            <p id="brandTagline" class="text-[11px] sm:text-xs text-gray-500 truncate">
-              विश्वास, चर्च सत्यापन व पवित्र विवाह • सदस्य नंबर ब्लर व पास्टर संपर्क उपलब्ध
-            </p>
-          </div>
+  <!-- Header / Navbar -->
+  <header class="bg-indigo-950 text-white sticky top-0 z-30 shadow">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-indigo-950 font-bold text-lg">✝</span>
+        <div>
+          <h1 class="text-lg font-bold leading-tight">GraceConnect</h1>
+          <p class="text-xs text-indigo-200">Christian Matrimony • Privacy Protected</p>
         </div>
+      </div>
 
-        <!-- Right Actions: Register Free + Hindi/EN Toggle -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            type="button"
-            onclick="openRegisterModal()"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-grace-burgundy hover:bg-grace-darkBurgundy active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
-          >
-            <span>+</span>
-            <span id="registerNavText">प्रोफाइल बनाएं</span>
-          </button>
-
-          <!-- Bilingual Switcher (हिंदी / EN) -->
-          <div class="flex items-center bg-gray-100 p-1 rounded-xl border border-gray-200" role="group" aria-label="Language toggle">
-            <button
-              id="langHiBtn"
-              type="button"
-              onclick="setLanguage('hi')"
-              class="px-2.5 py-1 text-xs font-bold rounded-lg transition bg-grace-burgundy text-white shadow-2xs cursor-pointer"
-            >
-              हिंदी
-            </button>
-            <button
-              id="langEnBtn"
-              type="button"
-              onclick="setLanguage('en')"
-              class="px-2.5 py-1 text-xs font-bold rounded-lg transition text-gray-700 hover:text-gray-900 cursor-pointer"
-            >
-              EN
-            </button>
-          </div>
-        </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openModal()" class="bg-amber-400 hover:bg-amber-300 text-indigo-950 font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer">
+          + मेंबर जुड़ें (Join)
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- HERO BANNER: MEMBER PRIVACY BLUR + PASTOR VERIFICATION HIGHLIGHT     -->
-  <!-- ===================================================================== -->
-  <section class="bg-gradient-to-r from-[#851528] via-grace-burgundy to-[#A81F37] text-white border-b border-amber-400/30">
-    <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="max-w-2xl">
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-amber-200">
-              <span>🔒</span>
-              <span id="privacyPillText">Member Number Blurred (5px) • सदस्य नंबर सुरक्षित</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-xs font-bold text-emerald-200">
-              <span>⛪</span>
-              <span id="pastorPillText">Church & Pastor Direct Verification</span>
-            </span>
-          </div>
-          <h2 id="heroTitle" class="text-xl sm:text-2xl font-extrabold leading-snug">
-            क्रिश्चियन कम्युनिटी के लिए भरोसेमंद जीवनसाथी — पास्टर सत्यापन के साथ
-          </h2>
-          <p id="heroSubtitle" class="text-xs sm:text-sm text-rose-100 mt-1 leading-relaxed">
-            सदस्य का निजी मोबाइल नंबर हमेशा ब्लर व लॉक रहता है (Interest स्वीकार होने पर ही खुलता है), जबकि चर्च के पास्टर का नंबर सत्यापन के लिए स्पष्ट उपलब्ध है।
-          </p>
-        </div>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-indigo-700/70 text-amber-300 text-xs font-medium px-3 py-1 rounded-full mb-3">
+        केवल क्रिश्चियन कम्युनिटी के लिए
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-bold mb-3">
+        विश्वास और सम्मान के साथ जीवनसाथी खोजें
+      </h2>
+      <p class="text-sm sm:text-base text-indigo-100 max-w-2xl mx-auto">
+        नए सदस्य अपनी जानकारी सबमिट कर सकते हैं। सुरक्षा के लिए व्यक्तिगत संपर्क विवरण (फ़ोन, ईमेल, पूरा नाम) सार्वजनिक रूप से छिपे रहते हैं।
+      </p>
+    </div>
+  </section>
 
-        <!-- Live Counters -->
-        <div class="grid grid-cols-3 gap-2.5 shrink-0">
-          <button
-            type="button"
-            onclick="setActiveTab('all')"
-            class="bg-white/12 hover:bg-white/20 border border-white/20 rounded-2xl px-3 py-2.5 text-center transition cursor-pointer"
-          >
-            <div id="statTotalProfiles" class="text-lg sm:text-xl font-extrabold text-amber-200">8</div>
-            <div id="statTotalLabel" class="text-[11px] font-semibold text-white/90">कुल मैच</div>
-          </button>
+  <!-- Filters -->
+  <section class="max-w-6xl w-full mx-auto px-4 -mt-5 z-20">
+    <div class="bg-white rounded-xl shadow-md p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 border border-slate-100">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">मैं ढूँढ रहा/रही हूँ</label>
+        <select id="filterGender" onchange="renderProfiles()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="ALL">सभी (Bride & Groom)</option>
+          <option value="Bride">क्रिश्चियन वधू (Bride)</option>
+          <option value="Groom">क्रिश्चियन वर (Groom)</option>
+        </select>
+      </div>
 
-          <button
-            type="button"
-            onclick="setActiveTab('shortlisted')"
-            class="bg-white/12 hover:bg-white/20 border border-white/20 rounded-2xl px-3 py-2.5 text-center transition cursor-pointer"
-          >
-            <div id="statShortlistedCount" class="text-lg sm:text-xl font-extrabold text-amber-200">1</div>
-            <div id="statShortlistedLabel" class="text-[11px] font-semibold text-white/90">शॉर्टलिस्ट</div>
-          </button>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">कास्ट / कम्युनिटी (Caste)</label>
+        <select id="filterCaste" onchange="renderProfiles()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="ALL">सभी कास्ट / कम्युनिटी</option>
+          <option value="Syrian Christian">Syrian Christian</option>
+          <option value="Latin Catholic">Latin Catholic</option>
+          <option value="Dalit Christian">Dalit Christian</option>
+          <option value="Scheduled Caste (Christian)">Scheduled Caste (Christian)</option>
+          <option value="OBC Christian">OBC Christian</option>
+          <option value="Anglo-Indian">Anglo-Indian</option>
+          <option value="No Caste / General">No Caste / General</option>
+          <option value="Other Caste">Other Caste</option>
+        </select>
+      </div>
 
-          <button
-            type="button"
-            onclick="setActiveTab('unlocked')"
-            class="bg-white/12 hover:bg-white/20 border border-white/20 rounded-2xl px-3 py-2.5 text-center transition cursor-pointer"
-          >
-            <div id="statUnlockedCount" class="text-lg sm:text-xl font-extrabold text-emerald-300">0</div>
-            <div id="statUnlockedLabel" class="text-[11px] font-semibold text-white/90">अनलॉक नंबर</div>
-          </button>
-        </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">चर्च / संप्रदाय (Denomination)</label>
+        <select id="filterDenom" onchange="renderProfiles()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="ALL">सभी संप्रदाय</option>
+          <option value="Catholic">Catholic</option>
+          <option value="Protestant">Protestant</option>
+          <option value="Pentecostal">Pentecostal</option>
+          <option value="Baptist">Baptist</option>
+          <option value="Methodist / CSI / CNI">Methodist / CSI / CNI</option>
+          <option value="Other Christian">Other Christian</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">शहर / राज्य</label>
+        <input id="filterCity" oninput="renderProfiles()" type="text" placeholder="जैसे: Chandigarh, Kochi..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex items-end">
+        <button onclick="resetFilters()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm py-2 px-3 rounded-lg transition cursor-pointer">
+          फ़िल्टर रीसेट करें
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- SEARCH & DENOMINATION / AGE / CITY / MOTHER TONGUE FILTER BAR         -->
-  <!-- ===================================================================== -->
-  <section class="max-w-6xl mx-auto px-4 -mt-3 relative z-20">
-    <div class="bg-white rounded-2xl shadow-md border border-gray-200/90 p-3.5 sm:p-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-        <!-- Looking For (Gender) -->
-        <div>
-          <label id="filterLookingLabel" class="block text-[11px] font-bold text-gray-500 mb-1">खोज रहे हैं</label>
-          <select
-            id="filterGender"
-            onchange="applyFilters()"
-            class="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-gray-50 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none"
-          >
-            <option value="all" id="optGenderAll">सभी (Bride & Groom)</option>
-            <option value="Female" id="optGenderFemale">वधू (Bride)</option>
-            <option value="Male" id="optGenderMale">वर (Groom)</option>
-          </select>
-        </div>
-
-        <!-- Christian Denomination -->
-        <div>
-          <label id="filterDenomLabel" class="block text-[11px] font-bold text-gray-500 mb-1">Denomination</label>
-          <select
-            id="filterDenomination"
-            onchange="applyFilters()"
-            class="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-gray-50 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none"
-          >
-            <option value="all" id="optDenomAll">सभी संप्रदाय (All)</option>
-            <option value="Roman Catholic">Roman Catholic</option>
-            <option value="Protestant">Protestant</option>
-            <option value="Pentecostal">Pentecostal</option>
-            <option value="CNI/CSI">CNI/CSI</option>
-            <option value="Evangelical">Evangelical</option>
-            <option value="Orthodox">Orthodox</option>
-          </select>
-        </div>
-
-        <!-- Age Range -->
-        <div>
-          <label id="filterAgeLabel" class="block text-[11px] font-bold text-gray-500 mb-1">उम्र (Age)</label>
-          <select
-            id="filterAge"
-            onchange="applyFilters()"
-            class="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-gray-50 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none"
-          >
-            <option value="all" id="optAgeAll">सभी उम्र (21-40)</option>
-            <option value="21-26">21 - 26 yrs</option>
-            <option value="27-31">27 - 31 yrs</option>
-            <option value="32-40">32 - 40 yrs</option>
-          </select>
-        </div>
-
-        <!-- Mother Tongue -->
-        <div>
-          <label id="filterTongueLabel" class="block text-[11px] font-bold text-gray-500 mb-1">मातृभाषा (Language)</label>
-          <select
-            id="filterTongue"
-            onchange="applyFilters()"
-            class="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-gray-50 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none"
-          >
-            <option value="all" id="optTongueAll">सभी भाषाएं (All)</option>
-            <option value="Hindi">Hindi</option>
-            <option value="English">English</option>
-            <option value="Malayalam">Malayalam</option>
-            <option value="Tamil">Tamil</option>
-            <option value="Konkani">Konkani</option>
-            <option value="Punjabi">Punjabi</option>
-          </select>
-        </div>
-
-        <!-- Keyword Search (City, Profession, Church, Pastor, Name) -->
-        <div class="sm:col-span-2 lg:col-span-2">
-          <label id="filterSearchLabel" class="block text-[11px] font-bold text-gray-500 mb-1">शहर, पेशा, चर्च या पास्टर खोजें</label>
-          <div class="relative">
-            <input
-              id="searchInput"
-              type="text"
-              oninput="applyFilters()"
-              placeholder="जैसे: Delhi, Mumbai, Pastor, Doctor, Nurse..."
-              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white border border-gray-300 focus:border-grace-burgundy rounded-xl outline-none transition"
-            />
-            <span class="absolute inset-y-0 left-3 flex items-center text-gray-400 pointer-events-none">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-              </svg>
-            </span>
-            <button
-              id="clearSearchBtn"
-              type="button"
-              onclick="clearSearch()"
-              class="hidden absolute inset-y-0 right-2.5 flex items-center text-gray-400 hover:text-gray-700 cursor-pointer"
-              aria-label="Clear search"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
+  <!-- Privacy Notice Banner -->
+  <section class="max-w-6xl w-full mx-auto px-4 mt-5">
+    <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl p-3.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong>प्राइवेसी सुरक्षा:</strong> सदस्यों की निजी जानकारी (मोबाइल नंबर, ईमेल, पूरा नाम) सीधे स्क्रीन पर नहीं दिखाई जाती। रुचि होने पर <strong>"संपर्क अनुरोध भेजें"</strong> का उपयोग करें।
       </div>
-
-      <!-- Tabs & Filter Summary -->
-      <div class="mt-3.5 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <button
-            id="tab-all"
-            type="button"
-            onclick="setActiveTab('all')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-grace-burgundy text-white shadow-2xs shrink-0 cursor-pointer"
-          >
-            <span id="tabAllText">सभी प्रोफाइल (All Matches)</span>
-          </button>
-          <button
-            id="tab-shortlisted"
-            type="button"
-            onclick="setActiveTab('shortlisted')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200 shrink-0 cursor-pointer"
-          >
-            ❤️ <span id="tabShortlistText">शॉर्टलिस्ट (Shortlisted)</span>
-          </button>
-          <button
-            id="tab-unlocked"
-            type="button"
-            onclick="setActiveTab('unlocked')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200 shrink-0 cursor-pointer"
-          >
-            🔓 <span id="tabUnlockedText">अनलॉक नंबर</span>
-          </button>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span id="showingCountText" class="text-xs font-semibold text-gray-500"></span>
-          <button
-            type="button"
-            onclick="resetAllFilters()"
-            class="text-xs font-bold text-grace-burgundy hover:underline cursor-pointer"
-          >
-            <span id="resetFiltersText">रीसेट</span>
-          </button>
-        </div>
-      </div>
+      <span id="profileCount" class="font-semibold text-indigo-900 shrink-0"></span>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- PROFILES LISTING GRID                                                 -->
-  <!-- ===================================================================== -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
-    <div id="profilesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-dashed border-gray-300">
-      <div class="text-4xl mb-2">🕊️</div>
-      <h3 id="emptyTitle" class="text-base font-extrabold text-gray-900">कोई प्रोफाइल नहीं मिली</h3>
-      <p id="emptySubtitle" class="text-xs text-gray-500 mt-1 mb-4">कृपया फ़िल्टर बदलें या सभी मैच देखें।</p>
-      <button
-        type="button"
-        onclick="resetAllFilters()"
-        class="px-4 py-2 rounded-xl bg-grace-burgundy text-white text-xs font-bold hover:bg-grace-darkBurgundy transition cursor-pointer"
-      >
-        <span id="emptyResetBtn">सभी प्रोफाइल दिखाएं</span>
-      </button>
-    </div>
+  <!-- Profiles Grid -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+    <div id="profilesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: MEMBER CONTACT PRIVACY & CONSENT UNLOCK MODAL                -->
-  <!-- ===================================================================== -->
-  <div
-    id="privacyModalBackdrop"
-    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-    onclick="handleBackdropClose(event, 'privacyModalBackdrop')"
-  >
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-grace-burgundy to-[#B3243C] text-white flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg">🔒</span>
+  <!-- Join / Auto-Add Modal -->
+  <div id="joinModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 class="text-lg font-bold text-indigo-950">नया मेंबर प्रोफ़ाइल जोड़ें</h3>
+        <button onclick="closeModal()" class="text-slate-500 hover:text-slate-800 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <form id="joinForm" onsubmit="handleMemberSubmit(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <h3 id="privModalTitle" class="text-base font-extrabold">सदस्य कॉन्टैक्ट प्राइवेसी सुरक्षा</h3>
-            <p id="privModalSub" class="text-[11px] text-rose-100">Direct phone unlocks only after Accept Interest</p>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">प्रोफ़ाइल प्रकार *</label>
+            <select id="mGender" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="Bride">वधू (Bride)</option>
+              <option value="Groom">वर (Groom)</option>
+            </select>
           </div>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('privacyModalBackdrop')"
-          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer"
-          aria-label="Close privacy modal"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <!-- Member Info Strip -->
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-grace-lightGold border border-amber-200">
-          <div id="privProfileAvatar" class="w-12 h-12 rounded-2xl bg-grace-burgundy text-white font-extrabold text-base flex items-center justify-center shrink-0">
-            GF
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5">
-              <h4 id="privProfileName" class="text-sm font-extrabold text-gray-900 truncate"></h4>
-              <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded-md">✓ Verified</span>
-            </div>
-            <p id="privProfileMeta" class="text-xs text-gray-600 truncate"></p>
-          </div>
-        </div>
-
-        <!-- Masked & Blurred Member Phone Box -->
-        <div class="p-4 rounded-2xl border border-gray-200 bg-gray-50 text-center">
-          <div id="privPhoneStatusLabel" class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-            सदस्य का मोबाइल नंबर लॉक व ब्लर है
-          </div>
-          <div id="privPhoneNumberDisplay" class="text-xl font-mono font-extrabold text-gray-900 tracking-wider py-1 member-phone-blurred">
-            +91 98XXX XX920
-          </div>
-          <p id="privConsentExplanation" class="text-xs text-gray-600 mt-2 leading-relaxed">
-            सदस्य का सीधा फोन नंबर तभी खुलता है जब सामने वाला प्रोफाइल आपकी <strong>Interest स्वीकार (Accept Interest)</strong> करे। सत्यापन के लिए आप नीचे दिए चर्च पास्टर से संपर्क कर सकते हैं।
-          </p>
-        </div>
-
-        <!-- Locked Actions -->
-        <div id="privLockedActions" class="space-y-2.5">
-          <button
-            type="button"
-            onclick="sendInterestFromPrivacyModal()"
-            class="w-full py-3 px-4 rounded-2xl bg-grace-burgundy hover:bg-grace-darkBurgundy text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>💌</span>
-            <span id="privSendInterestBtn">Send Interest & Request Contact</span>
-          </button>
-
-          <!-- Live Demo Simulation Button -->
-          <button
-            type="button"
-            onclick="simulateAcceptAndUnlock()"
-            class="w-full py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>🔓</span>
-            <span id="privDemoUnlockBtn">Simulate Accepted Interest (Demo Unlock)</span>
-          </button>
-        </div>
-
-        <!-- Unlocked Actions (Visible once simulated/accepted) -->
-        <div id="privUnlockedActions" class="hidden space-y-2.5">
-          <div id="privUnlockedNotice" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 text-center">
-            ✅ Interest स्वीकार हो गई है! सदस्य का नंबर अनब्लर हो गया है।
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onclick="copyUnlockedPhone()"
-              class="py-2.5 px-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition cursor-pointer"
-            >
-              📋 <span id="privCopyBtnText">नंबर कॉपी करें</span>
-            </button>
-            <a
-              id="privWhatsappLink"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold text-center transition"
-            >
-              💬 WhatsApp
-            </a>
-          </div>
-          <button
-            type="button"
-            onclick="relockContactForDemo()"
-            class="w-full py-2 text-[11px] font-bold text-gray-500 hover:text-gray-800 underline cursor-pointer"
-          >
-            <span id="privRelockText">फिर से लॉक व ब्लर करें (Re-lock Demo)</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: FULL BIODATA & CHURCH PASTOR VERIFICATION MODAL              -->
-  <!-- ===================================================================== -->
-  <div
-    id="biodataModalBackdrop"
-    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-    onclick="handleBackdropClose(event, 'biodataModalBackdrop')"
-  >
-    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-grace-lightGold border-b border-amber-200 flex items-center justify-between">
-        <div>
-          <span id="bioHeaderTag" class="text-[11px] font-extrabold uppercase tracking-wider text-grace-burgundy">
-            पूर्ण क्रिश्चियन बायोडाटा व पास्टर सत्यापन
-          </span>
-          <h3 id="bioProfileName" class="text-lg font-extrabold text-gray-900"></h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('biodataModalBackdrop')"
-          class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-gray-900 cursor-pointer"
-          aria-label="Close biodata modal"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div id="biodataModalBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-
-      <div id="biodataModalFooter" class="p-4 border-t border-gray-200 bg-gray-50 flex items-center gap-2.5"></div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: REGISTER / CREATE PROFILE MODAL (WITH CHURCH & PASTOR FIELDS)  -->
-  <!-- ===================================================================== -->
-  <div
-    id="registerModalBackdrop"
-    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-    onclick="handleBackdropClose(event, 'registerModalBackdrop')"
-  >
-    <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-grace-burgundy text-white flex items-center justify-between">
-        <div>
-          <h3 id="regModalTitle" class="text-base font-extrabold">निःशुल्क क्रिश्चियन प्रोफाइल बनाएं</h3>
-          <p id="regModalSub" class="text-xs text-rose-100">आपका नंबर ब्लर रहेगा • चर्च पास्टर विवरण सत्यापन के लिए जुड़ेंगे</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('registerModalBackdrop')"
-          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer"
-          aria-label="Close registration modal"
-        >
-          ✕
-        </button>
-      </div>
-
-      <form onsubmit="handleCreateProfile(event)" class="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
-        <!-- Personal & Community Details -->
-        <div class="space-y-3">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-grace-burgundy">
-            1. <span id="regSectionPersonal">व्यक्तिगत व समुदाय विवरण (Personal & Faith)</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label id="regNameLabel" class="block text-xs font-bold text-gray-700 mb-1">पूरा नाम *</label>
-              <input id="regName" type="text" required placeholder="जैसे: David Masih" class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none" />
-            </div>
-            <div>
-              <label id="regGenderLabel" class="block text-xs font-bold text-gray-700 mb-1">लिंग (Gender) *</label>
-              <select id="regGender" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white focus:border-grace-burgundy outline-none">
-                <option value="Male">Male (वर / Groom)</option>
-                <option value="Female">Female (वधू / Bride)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div>
-              <label id="regAgeLabel" class="block text-xs font-bold text-gray-700 mb-1">उम्र (Age) *</label>
-              <input id="regAge" type="number" min="21" max="50" value="28" required class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none" />
-            </div>
-            <div>
-              <label id="regHeightLabel" class="block text-xs font-bold text-gray-700 mb-1">ऊँचाई (Height) *</label>
-              <input id="regHeight" type="text" value="5'9&quot;" required class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none" />
-            </div>
-            <div class="col-span-2 sm:col-span-1">
-              <label id="regDenomLabel" class="block text-xs font-bold text-gray-700 mb-1">Denomination *</label>
-              <select id="regDenom" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white focus:border-grace-burgundy outline-none">
-                <option value="Roman Catholic">Roman Catholic</option>
-                <option value="Protestant">Protestant</option>
-                <option value="Pentecostal">Pentecostal</option>
-                <option value="CNI/CSI">CNI/CSI</option>
-                <option value="Evangelical">Evangelical</option>
-                <option value="Orthodox">Orthodox</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label id="regCityLabel" class="block text-xs font-bold text-gray-700 mb-1">शहर (City) *</label>
-              <input id="regCity" type="text" required placeholder="जैसे: New Delhi" class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none" />
-            </div>
-            <div>
-              <label id="regTongueLabel" class="block text-xs font-bold text-gray-700 mb-1">मातृभाषा *</label>
-              <select id="regTongue" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white focus:border-grace-burgundy outline-none">
-                <option value="Hindi">Hindi</option>
-                <option value="English">English</option>
-                <option value="Malayalam">Malayalam</option>
-                <option value="Tamil">Tamil</option>
-                <option value="Konkani">Konkani</option>
-                <option value="Punjabi">Punjabi</option>
-              </select>
-            </div>
-            <div>
-              <label id="regProfessionLabel" class="block text-xs font-bold text-gray-700 mb-1">पेशा (Profession) *</label>
-              <input id="regProfession" type="text" required placeholder="जैसे: Civil Engineer" class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none" />
-            </div>
-          </div>
-
           <div>
-            <label id="regPhoneLabel" class="block text-xs font-bold text-gray-700 mb-1">
-              सदस्य का निजी मोबाइल नंबर (Always Blurred & Locked) *
-            </label>
-            <input
-              id="regPhone"
-              type="tel"
-              required
-              placeholder="+91 98765 43210"
-              class="w-full px-3 py-2 border border-amber-300 bg-amber-50/40 rounded-xl focus:border-grace-burgundy outline-none"
-            />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">आयु (Age) *</label>
+            <input id="mAge" type="number" min="18" max="75" required placeholder="जैसे: 27" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <!-- Dedicated Church & Pastor Verification Details Section -->
-        <div class="p-4 rounded-2xl bg-grace-pastorBg border border-grace-pastorBorder space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
-              ⛪ 2. <span id="regSectionPastor">चर्च और पास्टर का विवरण (Church & Pastor Details)</span>
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-950">
-              Pastor Verified
-            </span>
-          </div>
-
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label id="regChurchLabel" class="block text-xs font-bold text-emerald-950 mb-1">चर्च का नाम (Church Name) *</label>
-            <input
-              id="regChurch"
-              type="text"
-              required
-              placeholder="जैसे: St. Paul’s Church, Civil Lines"
-              class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl focus:border-emerald-700 outline-none"
-            />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">पूरा नाम (प्राइवेट रहेगा) *</label>
+            <input id="mName" type="text" required placeholder="जैसे: Hannah Thomas" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">कास्ट / कम्युनिटी (Caste) *</label>
+            <select id="mCaste" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="Syrian Christian">Syrian Christian</option>
+              <option value="Latin Catholic">Latin Catholic</option>
+              <option value="Dalit Christian">Dalit Christian</option>
+              <option value="Scheduled Caste (Christian)">Scheduled Caste (Christian)</option>
+              <option value="OBC Christian">OBC Christian</option>
+              <option value="Anglo-Indian">Anglo-Indian</option>
+              <option value="No Caste / General">No Caste / General</option>
+              <option value="Other Caste">Other Caste</option>
+            </select>
+          </div>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label id="regPastorNameLabel" class="block text-xs font-bold text-emerald-950 mb-1">पास्टर का नाम (Pastor's Name) *</label>
-              <input
-                id="regPastorName"
-                type="text"
-                required
-                placeholder="जैसे: Rev. Fr. John Thomas"
-                class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl focus:border-emerald-700 outline-none"
-              />
-            </div>
-            <div>
-              <label id="regPastorPhoneLabel" class="block text-xs font-bold text-emerald-950 mb-1">पास्टर का मोबाइल नंबर (Pastor Contact) *</label>
-              <input
-                id="regPastorPhone"
-                type="tel"
-                required
-                placeholder="+91 98100 11223"
-                class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl focus:border-emerald-700 outline-none"
-              />
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">चर्च / संप्रदाय *</label>
+            <select id="mDenom" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="Catholic">Catholic</option>
+              <option value="Protestant">Protestant</option>
+              <option value="Pentecostal">Pentecostal</option>
+              <option value="Baptist">Baptist</option>
+              <option value="Methodist / CSI / CNI">Methodist / CSI / CNI</option>
+              <option value="Other Christian">Other Christian</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">चर्च की डिटेल (नाम / स्थान)</label>
+            <input id="mChurch" type="text" placeholder="जैसे: St. Mary's Church, Sector 19" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">पास्टर की डिटेल (नाम / चर्च)</label>
+            <input id="mPastor" type="text" placeholder="जैसे: Pastor John Mathews" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">मेंबर फोटो (वैकल्पिक)</label>
+            <input id="mPhoto" type="file" accept="image/*" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">शिक्षा व पेशा *</label>
+            <input id="mEdu" type="text" required placeholder="जैसे: B.Sc Nursing, Nurse" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">शहर / राज्य *</label>
+            <input id="mCity" type="text" required placeholder="जैसे: Bengaluru, Karnataka" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
 
         <div>
-          <label id="regAboutLabel" class="block text-xs font-bold text-gray-700 mb-1">अपने व परिवार के बारे में (About)</label>
-          <textarea
-            id="regAbout"
-            rows="2"
-            placeholder="अपनी शिक्षा, चर्च सेवा और जीवनसाथी की अपेक्षाओं के बारे में संक्षेप में लिखें..."
-            class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:border-grace-burgundy outline-none resize-none"
-          ></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">मोबाइल / WhatsApp (छिपा रहेगा) *</label>
+          <input id="mPhone" type="tel" required placeholder="91XXXXXXXXXX" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         </div>
 
-        <button
-          type="submit"
-          class="w-full py-3 rounded-2xl bg-grace-burgundy hover:bg-grace-darkBurgundy text-white font-extrabold text-sm shadow-md transition cursor-pointer"
-        >
-          <span id="regSubmitBtn">प्रोफाइल प्रकाशित करें (Publish Profile)</span>
-        </button>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">संक्षिप्त परिचय (बिना निजी संपर्क नंबर के)</label>
+          <textarea id="mBio" rows="2" placeholder="परिवार, आस्था और जीवनसाथी की अपेक्षा के बारे में संक्षेप में लिखें..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
+          सुरक्षा नियम: यह पोर्टल केवल क्रिश्चियन समुदाय के सदस्यों के लिए है। सबमिट करने पर व्यक्तिगत नाम और मोबाइल नंबर सार्वजनिक रूप से प्रदर्शित नहीं होंगे।
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm text-slate-700 cursor-pointer">रद्द करें</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-semibold cursor-pointer">प्रोफ़ाइल सबमिट करें</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION BANNER                                             -->
-  <!-- ===================================================================== -->
-  <div
-    id="toastBanner"
-    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl"
-  ></div>
+  <!-- Contact Request Modal -->
+  <div id="contactModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-indigo-950 mb-2">संपर्क अनुरोध भेजें</h3>
+      <p id="contactTargetText" class="text-xs text-slate-600 mb-4"></p>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION DATA & CLIENT-SIDE STATE LOGIC                            -->
-  <!-- ===================================================================== -->
+      <form onsubmit="handleContactRequest(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">आपका नाम *</label>
+          <input type="text" required placeholder="अपना नाम लिखें" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">आपका मोबाइल नंबर *</label>
+          <input type="tel" required placeholder="10 अंकों का नंबर" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">संदेश</label>
+          <textarea rows="2" placeholder="संक्षिप्त परिचय या संदेश..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeContactModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm cursor-pointer">बंद करें</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">अनुरोध भेजें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 text-xs py-5 px-4 text-center">
+    GraceConnect Christian Matrimony • प्राइवेसी सुरक्षित • केवल वैध विवाह उद्देश्य के लिए
+  </footer>
+
   <script>
-    // Sample Christian community profiles with both member phone (blurred until accepted)
-    // and Church + Pastor verification/contact details (clear Call & WhatsApp support).
-    const INITIAL_PROFILES = [
+    const STORAGE_KEY = "graceconnect_christian_profiles_v2";
+
+    const initialProfiles = [
       {
-        id: 'gm-201',
-        name: 'Grace Fernandez',
-        gender: 'Female',
+        id: "GCM-101",
+        codeName: "Member #101",
+        gender: "Bride",
         age: 26,
-        height: "5'5\"",
-        denomination: 'Roman Catholic',
-        motherTongue: 'Konkani',
-        education: 'M.Sc. Clinical Psychology',
-        profession: 'Child Counselor',
-        income: '₹8.5 LPA',
-        city: 'Mumbai',
-        matchScore: 96,
-        isVerified: true,
-        isOnline: true,
-        phone: '+91 98204 71920',
-        church: 'St. Michael’s Church, Mahim',
-        pastorName: 'Rev. Fr. Peter D’Costa',
-        pastorPhone: '+91 98201 44510',
-        avatarBg: 'from-rose-700 to-amber-600',
-        aboutHi: 'मैं एक विश्वास-संपन्न, पारिवारिक और सकारात्मक स्वभाव की युवती हूँ। पेरिश यूथ क्वायर में सक्रिय हूँ।',
-        aboutEn: 'Faith-rooted, warm, and family-oriented member active in our parish youth choir.',
-        familyHi: 'पिता सेवानिवृत्त अधिकारी हैं, माता शिक्षिका हैं और एक छोटा भाई इंजीनियर है।',
-        familyEn: 'Father is a retired officer, mother is a teacher, and younger brother is an engineer.',
-        partnerPref: '27-32 yrs, God-fearing, respectful Christian groom with stable career.',
+        caste: "Syrian Christian",
+        denom: "Catholic",
+        church: "St. George Church, Kochi",
+        pastor: "Fr. Thomas Mathew",
+        photo: "",
+        edu: "M.Com, Accounts Executive",
+        city: "Kochi, Kerala",
+        bio: "Faith-oriented family background, looking for a well-settled Christian groom."
       },
       {
-        id: 'gm-202',
-        name: 'Samuel Masih',
-        gender: 'Male',
+        id: "GCM-102",
+        codeName: "Member #102",
+        gender: "Groom",
         age: 29,
-        height: "5'11\"",
-        denomination: 'CNI/CSI',
-        motherTongue: 'Hindi',
-        education: 'B.Tech, MBA',
-        profession: 'Product Manager',
-        income: '₹22 LPA',
-        city: 'New Delhi',
-        matchScore: 95,
-        isVerified: true,
-        isOnline: true,
-        phone: '+91 98112 64830',
-        church: 'Cathedral Church of the Redemption',
-        pastorName: 'Rev. Canon Anil Kumar',
-        pastorPhone: '+91 98110 77821',
-        avatarBg: 'from-teal-800 to-emerald-600',
-        aboutHi: 'दिल्ली में कार्यरत हूँ और चर्च फेलोशिप व समाज सेवा में सक्रिय हूँ। पारिवारिक मूल्यों को प्राथमिकता देता हूँ।',
-        aboutEn: 'Working in Delhi and active in church fellowship and community service. Value family integrity.',
-        familyHi: 'पिता रिटायर्ड प्रिंसिपल और माता गृहिणी हैं। सम्मानित क्रिश्चियन परिवार।',
-        familyEn: 'Father is a retired principal and mother is a homemaker. Close-knit Christian family.',
-        partnerPref: '24-29 yrs, Caring, educated Christian bride from any denomination.',
+        caste: "No Caste / General",
+        denom: "Protestant",
+        church: "Christ Church, Chandigarh",
+        pastor: "Rev. Samuel Gill",
+        photo: "",
+        edu: "B.Tech, Software Engineer",
+        city: "Chandigarh",
+        bio: "Simple, God-fearing individual seeking a caring life partner."
       },
       {
-        id: 'gm-203',
-        name: 'Hannah Thomas',
-        gender: 'Female',
-        age: 27,
-        height: "5'4\"",
-        denomination: 'Orthodox',
-        motherTongue: 'Malayalam',
-        education: 'MBBS, MD',
-        profession: 'Pediatrician',
-        income: '₹18 LPA',
-        city: 'Bengaluru',
-        matchScore: 94,
-        isVerified: true,
-        isOnline: false,
-        phone: '+91 99451 30842',
-        church: 'St. Gregorios Orthodox Church',
-        pastorName: 'Fr. George Mathew',
-        pastorPhone: '+91 99450 61209',
-        avatarBg: 'from-purple-800 to-rose-600',
-        aboutHi: 'बेंगलुरु में बाल रोग विशेषज्ञ हूँ। संगीत, सेवा और चर्च प्रार्थना सभाओं से जुड़ी हुई हूँ।',
-        aboutEn: 'Pediatrician practicing in Bengaluru. Love sacred music, service, and church fellowship.',
-        familyHi: 'माता-पिता दोनों डॉक्टर हैं और बड़ी बहन विदेश में कार्यरत हैं।',
-        familyEn: 'Both parents are doctors and elder sister works abroad.',
-        partnerPref: '27-33 yrs, Educated, grounded Christian groom with strong faith.',
-      },
-      {
-        id: 'gm-204',
-        name: 'Joshua Daniel',
-        gender: 'Male',
-        age: 30,
-        height: "5'10\"",
-        denomination: 'Pentecostal',
-        motherTongue: 'Tamil',
-        education: 'M.S. Data Science',
-        profession: 'Cloud Architect',
-        income: '₹26 LPA',
-        city: 'Chennai',
-        matchScore: 92,
-        isVerified: true,
-        isOnline: true,
-        phone: '+91 98409 55174',
-        church: 'New Life Fellowship Church',
-        pastorName: 'Pastor Ebenezer Raj',
-        pastorPhone: '+91 98401 33912',
-        avatarBg: 'from-indigo-800 to-sky-600',
-        aboutHi: 'प्रभु में विश्वास रखने वाला, शांत स्वभाव और परिवार व कलीसिया के प्रति समर्पित।',
-        aboutEn: 'Christ-centered, calm, and dedicated professional committed to family and church ministry.',
-        familyHi: 'पिता बिज़नेसमैन हैं और माता चर्च फेलोशिप में सक्रिय हैं।',
-        familyEn: 'Father is in business and mother is active in church fellowship.',
-        partnerPref: '24-29 yrs, Faith-filled Christian bride who values family bonding.',
-      },
-      {
-        id: 'gm-205',
-        name: 'Rebecca Gill',
-        gender: 'Female',
+        id: "GCM-103",
+        codeName: "Member #103",
+        gender: "Bride",
         age: 25,
-        height: "5'6\"",
-        denomination: 'Protestant',
-        motherTongue: 'Punjabi',
-        education: 'Chartered Accountant',
-        profession: 'Audit Manager',
-        income: '₹15 LPA',
-        city: 'Chandigarh',
-        matchScore: 93,
-        isVerified: true,
-        isOnline: true,
-        phone: '+91 98761 82945',
-        church: 'Christ Church, Sector 18',
-        pastorName: 'Rev. Harpreet Singh',
-        pastorPhone: '+91 98760 55418',
-        avatarBg: 'from-amber-700 to-rose-700',
-        aboutHi: 'चंडीगढ़ में चार्टर्ड अकाउंटेंट हूँ। आधुनिक करियर व पारंपरिक क्रिश्चियन मूल्यों का संतुलन रखती हूँ।',
-        aboutEn: 'Chartered Accountant in Chandigarh balancing career growth with Christian family values.',
-        familyHi: 'पिता सरकारी अधिकारी हैं और माता कॉलेज लेक्चरर हैं।',
-        familyEn: 'Father is a government officer and mother is a college lecturer.',
-        partnerPref: '26-31 yrs, Well-settled, kind Christian groom.',
-      },
-      {
-        id: 'gm-206',
-        name: 'Aaron D’Souza',
-        gender: 'Male',
-        age: 28,
-        height: "6'0\"",
-        denomination: 'Roman Catholic',
-        motherTongue: 'Konkani',
-        education: 'B.Arch',
-        profession: 'Architect',
-        income: '₹16.5 LPA',
-        city: 'Pune',
-        matchScore: 91,
-        isVerified: true,
-        isOnline: false,
-        phone: '+91 97654 20391',
-        church: 'Our Lady of Grace Church',
-        pastorName: 'Rev. Fr. Xavier Gomes',
-        pastorPhone: '+91 97650 88214',
-        avatarBg: 'from-slate-800 to-amber-700',
-        aboutHi: 'पुणे में आर्किटेक्ट हूँ। गिटार, स्केचिंग और संडे मास सेवा में रुचि रखता हूँ।',
-        aboutEn: 'Architect in Pune. Enjoy acoustic guitar, sketching, and Sunday parish service.',
-        familyHi: 'पुणे में स्थाई व सौहार्दपूर्ण कैथोलिक परिवार।',
-        familyEn: 'Warm, well-settled Catholic family residing in Pune.',
-        partnerPref: '24-28 yrs, Warm, family-oriented Christian bride.',
-      },
-      {
-        id: 'gm-207',
-        name: 'Esther Varghese',
-        gender: 'Female',
-        age: 28,
-        height: "5'5\"",
-        denomination: 'Evangelical',
-        motherTongue: 'Malayalam',
-        education: 'M.Sc. Nursing',
-        profession: 'Senior Nursing Officer',
-        income: '₹11.5 LPA',
-        city: 'New Delhi',
-        matchScore: 95,
-        isVerified: true,
-        isOnline: true,
-        phone: '+91 98993 41067',
-        church: 'Bethel Evangelical Church',
-        pastorName: 'Pastor Philip Varghese',
-        pastorPhone: '+91 98990 19283',
-        avatarBg: 'from-emerald-800 to-teal-600',
-        aboutHi: 'दिल्ली में नर्सिंग ऑफिसर के रूप में सेवा दे रही हूँ। दयालु और प्रार्थनाशील जीवनसाथी की तलाश है।',
-        aboutEn: 'Serving as a Senior Nursing Officer in Delhi. Seeking a kind, prayerful partner.',
-        familyHi: 'पिता पास्टर हैं और माता गृहिणी हैं। आध्यात्मिक परिवार।',
-        familyEn: 'Father is a pastor and mother is a homemaker. Prayerful family.',
-        partnerPref: '28-34 yrs, God-fearing Christian groom with steady career.',
-      },
-      {
-        id: 'gm-208',
-        name: 'Caleb Lazarus',
-        gender: 'Male',
-        age: 31,
-        height: "5'10\"",
-        denomination: 'Protestant',
-        motherTongue: 'English',
-        education: 'LL.M.',
-        profession: 'Corporate Advocate',
-        income: '₹19 LPA',
-        city: 'Lucknow',
-        matchScore: 90,
-        isVerified: true,
-        isOnline: false,
-        phone: '+91 94150 77318',
-        church: 'St. Paul’s Protestant Church',
-        pastorName: 'Rev. Deepak Massey',
-        pastorPhone: '+91 94151 62045',
-        avatarBg: 'from-rose-900 to-red-700',
-        aboutHi: 'अधिवक्ता हूँ। ईमानदारी, साहित्य और पारिवारिक रिश्तों को महत्व देता हूँ।',
-        aboutEn: 'Practicing advocate who values integrity, literature, and strong family bonds.',
-        familyHi: 'पिता प्रोफेसर हैं और माता स्कूल प्रिंसिपल हैं।',
-        familyEn: 'Father is a professor and mother is a school principal.',
-        partnerPref: '25-30 yrs, Educated, compassionate Christian bride.',
-      },
+        caste: "OBC Christian",
+        denom: "Pentecostal",
+        church: "Bethel Fellowship, Hyderabad",
+        pastor: "Pastor David Raju",
+        photo: "",
+        edu: "B.Ed, School Teacher",
+        city: "Hyderabad, Telangana",
+        bio: "Active in church fellowship, values honesty and family harmony."
+      }
     ];
 
-    // Centralized application state
-    const state = {
-      lang: 'hi', // 'hi' | 'en'
-      activeTab: 'all', // 'all' | 'shortlisted' | 'unlocked'
-      profiles: [...INITIAL_PROFILES],
-      shortlistedIds: new Set(['gm-201']),
-      interestSentIds: new Set(),
-      unlockedIds: new Set(), // Only profiles whose interest is accepted/simulated are unblurred
-      activePrivacyProfileId: null,
-      activeBiodataProfileId: null,
-    };
-
-    // Bilingual dictionaries for Hindi and English UI labels
-    const I18N = {
-      hi: {
-        brandTagline: 'विश्वास, चर्च सत्यापन व पवित्र विवाह • सदस्य नंबर ब्लर व पास्टर संपर्क उपलब्ध',
-        registerNav: 'प्रोफाइल बनाएं',
-        privacyPill: 'Member Number Blurred (5px) • सदस्य नंबर सुरक्षित',
-        pastorPill: 'Church & Pastor Direct Verification',
-        heroTitle: 'क्रिश्चियन कम्युनिटी के लिए भरोसेमंद जीवनसाथी — पास्टर सत्यापन के साथ',
-        heroSubtitle: 'सदस्य का निजी मोबाइल नंबर हमेशा ब्लर व लॉक रहता है (Interest स्वीकार होने पर ही खुलता है), जबकि चर्च के पास्टर का नंबर सत्यापन के लिए स्पष्ट उपलब्ध है।',
-        statTotalLabel: 'कुल मैच',
-        statShortlistedLabel: 'शॉर्टलिस्ट',
-        statUnlockedLabel: 'अनलॉक नंबर',
-        filterLookingLabel: 'खोज रहे हैं',
-        optGenderAll: 'सभी (Bride & Groom)',
-        optGenderFemale: 'वधू (Bride)',
-        optGenderMale: 'वर (Groom)',
-        filterDenomLabel: 'Denomination',
-        optDenomAll: 'सभी संप्रदाय (All)',
-        filterAgeLabel: 'उम्र (Age)',
-        optAgeAll: 'सभी उम्र (21-40)',
-        filterTongueLabel: 'मातृभाषा',
-        optTongueAll: 'सभी भाषाएं (All)',
-        filterSearchLabel: 'शहर, पेशा, चर्च या पास्टर खोजें',
-        searchPlaceholder: 'जैसे: Delhi, Mumbai, Pastor, Doctor, Nurse...',
-        tabAllText: 'सभी प्रोफाइल (All Matches)',
-        tabShortlistText: 'शॉर्टलिस्ट (Shortlisted)',
-        tabUnlockedText: 'अनलॉक नंबर',
-        resetFiltersText: 'रीसेट',
-        emptyTitle: 'कोई प्रोफाइल नहीं मिली',
-        emptySubtitle: 'कृपया फ़िल्टर बदलें या सभी मैच देखें।',
-        emptyResetBtn: 'सभी प्रोफाइल दिखाएं',
-        memberLockedBadge: 'Locked / Contact Protected',
-        memberUnlockedBadge: 'Number Unlocked',
-        requestContactBtn: 'Request Contact / Unlock Number',
-        callMemberBtn: 'Call / WhatsApp',
-        sendInterestBtn: 'Send Interest',
-        interestSentBtn: 'Interest Sent ✓',
-        shortlistBtn: 'Shortlist',
-        shortlistedBtn: 'Shortlisted ❤️',
-        viewProfileBtn: 'View Profile',
-        pastorSectionTitle: 'चर्च और पास्टर विवरण (Church & Pastor Verification)',
-        pastorVerifiedBadge: 'Pastor Verified',
-        pastorLabel: 'पास्टर',
-        callPastorBtn: 'Call Pastor',
-        whatsappPastorBtn: 'WhatsApp Pastor',
-        yrsLabel: 'वर्ष',
-        onlineNow: 'Online',
-        verifiedLabel: 'ID Verified',
-        matchSuffix: '% Match',
-        privModalTitle: 'सदस्य कॉन्टैक्ट प्राइवेसी सुरक्षा',
-        privPhoneLockedLabel: 'सदस्य का मोबाइल नंबर लॉक व ब्लर है',
-        privPhoneUnlockedLabel: 'Interest स्वीकृत — नंबर अनब्लर हो गया',
-        privConsentExplanation: 'सदस्य का सीधा फोन नंबर तभी खुलता है जब सामने वाला प्रोफाइल आपकी <strong>Interest स्वीकार (Accept Interest)</strong> करे। सत्यापन के लिए आप प्रोफाइल कार्ड में दिए पास्टर से संपर्क कर सकते हैं।',
-        privSendInterestBtn: 'Send Interest & Request Contact',
-        privDemoUnlockBtn: 'Simulate Accepted Interest (Demo Unlock)',
-        privUnlockedNotice: '✅ Interest स्वीकार हो गई है! अब सदस्य का नंबर स्पष्ट दिख रहा है।',
-        privCopyBtnText: 'नंबर कॉपी करें',
-        privRelockText: 'फिर से लॉक व ब्लर करें (Re-lock Demo)',
-        bioHeaderTag: 'पूर्ण क्रिश्चियन बायोडाटा व पास्टर सत्यापन',
-        regModalTitle: 'निःशुल्क क्रिश्चियन प्रोफाइल बनाएं',
-        regModalSub: 'आपका नंबर ब्लर रहेगा • चर्च पास्टर विवरण सत्यापन के लिए जुड़ेंगे',
-        regSectionPersonal: 'व्यक्तिगत व समुदाय विवरण (Personal & Faith)',
-        regSectionPastor: 'चर्च और पास्टर का विवरण (Church & Pastor Details)',
-        regSubmitBtn: 'प्रोफाइल प्रकाशित करें (Publish Profile)',
-        toastInterestSent: '💌 Interest और Contact रिक्वेस्ट भेज दी गई है!',
-        toastUnlocked: '🔓 Accepted Interest सिम्युलेट हुई — सदस्य का नंबर अनब्लर हो गया!',
-        toastRelocked: '🔒 डेमो के लिए सदस्य का नंबर फिर से लॉक व ब्लर कर दिया गया।',
-        toastShortlisted: '❤️ शॉर्टलिस्ट में जोड़ा गया',
-        toastRemovedShortlist: 'शॉर्टलिस्ट से हटाया गया',
-        toastCopied: '📋 नंबर कॉपी हो गया!',
-        toastProfileCreated: '🎉 नई प्रोफाइल व पास्टर विवरण जुड़ गए हैं! सदस्य नंबर ब्लर है।',
-      },
-      en: {
-        brandTagline: 'Faith, Pastor Verification & Sacred Union • Member No. Blurred + Pastor Contact',
-        registerNav: 'Register Free',
-        privacyPill: 'Member Number Blurred (5px) • Contact Protected',
-        pastorPill: 'Church & Pastor Direct Verification',
-        heroTitle: 'Find a Christ-Centered Life Partner with Pastor Verification',
-        heroSubtitle: 'Member mobile numbers stay blurred & locked until Interest is accepted, while Church Pastor contact details are clearly available for verification.',
-        statTotalLabel: 'Total Matches',
-        statShortlistedLabel: 'Shortlisted',
-        statUnlockedLabel: 'Unlocked',
-        filterLookingLabel: 'Looking For',
-        optGenderAll: 'All (Bride & Groom)',
-        optGenderFemale: 'Bride (Female)',
-        optGenderMale: 'Groom (Male)',
-        filterDenomLabel: 'Denomination',
-        optDenomAll: 'All Denominations',
-        filterAgeLabel: 'Age Range',
-        optAgeAll: 'All Ages (21-40)',
-        filterTongueLabel: 'Mother Tongue',
-        optTongueAll: 'All Languages',
-        filterSearchLabel: 'Search City, Profession, Church or Pastor',
-        searchPlaceholder: 'e.g., Delhi, Mumbai, Pastor, Doctor, Nurse...',
-        tabAllText: 'All Matches',
-        tabShortlistText: 'Shortlisted',
-        tabUnlockedText: 'Unlocked Numbers',
-        resetFiltersText: 'Reset',
-        emptyTitle: 'No matching profiles found',
-        emptySubtitle: 'Try adjusting your filters or reset to view all profiles.',
-        emptyResetBtn: 'Show All Profiles',
-        memberLockedBadge: 'Locked / Contact Protected',
-        memberUnlockedBadge: 'Number Unlocked',
-        requestContactBtn: 'Request Contact / Unlock Number',
-        callMemberBtn: 'Call / WhatsApp',
-        sendInterestBtn: 'Send Interest',
-        interestSentBtn: 'Interest Sent ✓',
-        shortlistBtn: 'Shortlist',
-        shortlistedBtn: 'Shortlisted ❤️',
-        viewProfileBtn: 'View Profile',
-        pastorSectionTitle: 'Church & Pastor Details (Verification Contact)',
-        pastorVerifiedBadge: 'Pastor Verified',
-        pastorLabel: 'Pastor',
-        callPastorBtn: 'Call Pastor',
-        whatsappPastorBtn: 'WhatsApp Pastor',
-        yrsLabel: 'yrs',
-        onlineNow: 'Online',
-        verifiedLabel: 'ID Verified',
-        matchSuffix: '% Match',
-        privModalTitle: 'Member Contact Privacy Shield',
-        privPhoneLockedLabel: 'Member Mobile Number is Blurred & Locked',
-        privPhoneUnlockedLabel: 'Interest Accepted — Number Unblurred',
-        privConsentExplanation: 'Direct phone numbers unlock only after the other profile <strong>Accepts Interest</strong>. Families can reach out to the listed Church Pastor for verification.',
-        privSendInterestBtn: 'Send Interest & Request Contact',
-        privDemoUnlockBtn: 'Simulate Accepted Interest (Demo Unlock)',
-        privUnlockedNotice: '✅ Interest Accepted! The member phone number is now unblurred.',
-        privCopyBtnText: 'Copy Number',
-        privRelockText: 'Re-lock & Blur Number (Reset Demo)',
-        bioHeaderTag: 'Complete Christian Biodata & Pastor Verification',
-        regModalTitle: 'Create Free Christian Profile',
-        regModalSub: 'Member number stays blurred • Church & Pastor details added for verification',
-        regSectionPersonal: 'Personal & Faith Details',
-        regSectionPastor: 'Church & Pastor Details',
-        regSubmitBtn: 'Publish Profile',
-        toastInterestSent: '💌 Interest & Contact request sent!',
-        toastUnlocked: '🔓 Simulated Accepted Interest — Member number unblurred!',
-        toastRelocked: '🔒 Member number re-locked & blurred for demo.',
-        toastShortlisted: '❤️ Added to Shortlist',
-        toastRemovedShortlist: 'Removed from Shortlist',
-        toastCopied: '📋 Number copied!',
-        toastProfileCreated: '🎉 Profile & Pastor details published! Member number is blurred.',
-      },
-    };
-
-    function t(key) {
-      return I18N[state.lang][key] || key;
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toastBanner');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2400);
-    }
-
-    // Partially mask member phone number (e.g., +91 98204 71920 -> +91 98XXX XX920)
-    function maskPhoneNumber(rawPhone) {
-      const digits = (rawPhone || '').replace(/\D/g, '');
-      if (digits.length >= 10) {
-        const last10 = digits.slice(-10);
-        return `+91 ${last10.slice(0, 2)}XXX XX${last10.slice(-3)}`;
-      }
-      return '+91 98XXX XX210';
-    }
-
-    // Format digits for tel: and https://wa.me/ links
-    function normalizePhoneForLink(rawPhone) {
-      const digits = (rawPhone || '').replace(/\D/g, '');
-      if (!digits) return '919800000000';
-      if (digits.length === 10) return `91${digits}`;
-      return digits;
-    }
-
-    function getInitials(name) {
-      return (name || 'GM')
-        .split(' ')
-        .filter(Boolean)
-        .map((part) => part[0])
-        .slice(0, 2)
-        .join('')
-        .toUpperCase();
-    }
-
-    // Switch UI language between Hindi and English
-    function setLanguage(lang) {
-      state.lang = lang;
-      document.documentElement.lang = lang;
-
-      const hiBtn = document.getElementById('langHiBtn');
-      const enBtn = document.getElementById('langEnBtn');
-      if (lang === 'hi') {
-        hiBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition bg-grace-burgundy text-white shadow-2xs cursor-pointer';
-        enBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition text-gray-700 hover:text-gray-900 cursor-pointer';
-      } else {
-        enBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition bg-grace-burgundy text-white shadow-2xs cursor-pointer';
-        hiBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition text-gray-700 hover:text-gray-900 cursor-pointer';
-      }
-
-      applyLocalizedTexts();
-      renderProfiles();
-
-      if (!document.getElementById('privacyModalBackdrop').classList.contains('hidden') && state.activePrivacyProfileId) {
-        openPrivacyModal(state.activePrivacyProfileId);
-      }
-      if (!document.getElementById('biodataModalBackdrop').classList.contains('hidden') && state.activeBiodataProfileId) {
-        openBiodataModal(state.activeBiodataProfileId);
-      }
-    }
-
-    function applyLocalizedTexts() {
-      document.getElementById('brandTagline').textContent = t('brandTagline');
-      document.getElementById('registerNavText').textContent = t('registerNav');
-      document.getElementById('privacyPillText').textContent = t('privacyPill');
-      document.getElementById('pastorPillText').textContent = t('pastorPill');
-      document.getElementById('heroTitle').textContent = t('heroTitle');
-      document.getElementById('heroSubtitle').textContent = t('heroSubtitle');
-      document.getElementById('statTotalLabel').textContent = t('statTotalLabel');
-      document.getElementById('statShortlistedLabel').textContent = t('statShortlistedLabel');
-      document.getElementById('statUnlockedLabel').textContent = t('statUnlockedLabel');
-
-      document.getElementById('filterLookingLabel').textContent = t('filterLookingLabel');
-      document.getElementById('optGenderAll').textContent = t('optGenderAll');
-      document.getElementById('optGenderFemale').textContent = t('optGenderFemale');
-      document.getElementById('optGenderMale').textContent = t('optGenderMale');
-      document.getElementById('filterDenomLabel').textContent = t('filterDenomLabel');
-      document.getElementById('optDenomAll').textContent = t('optDenomAll');
-      document.getElementById('filterAgeLabel').textContent = t('filterAgeLabel');
-      document.getElementById('optAgeAll').textContent = t('optAgeAll');
-      document.getElementById('filterTongueLabel').textContent = t('filterTongueLabel');
-      document.getElementById('optTongueAll').textContent = t('optTongueAll');
-      document.getElementById('filterSearchLabel').textContent = t('filterSearchLabel');
-      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
-
-      document.getElementById('tabAllText').textContent = t('tabAllText');
-      document.getElementById('tabShortlistText').textContent = t('tabShortlistText');
-      document.getElementById('tabUnlockedText').textContent = t('tabUnlockedText');
-      document.getElementById('resetFiltersText').textContent = t('resetFiltersText');
-      document.getElementById('emptyTitle').textContent = t('emptyTitle');
-      document.getElementById('emptySubtitle').textContent = t('emptySubtitle');
-      document.getElementById('emptyResetBtn').textContent = t('emptyResetBtn');
-
-      document.getElementById('privModalTitle').textContent = t('privModalTitle');
-      document.getElementById('privConsentExplanation').innerHTML = t('privConsentExplanation');
-      document.getElementById('privSendInterestBtn').textContent = t('privSendInterestBtn');
-      document.getElementById('privDemoUnlockBtn').textContent = t('privDemoUnlockBtn');
-      document.getElementById('privUnlockedNotice').textContent = t('privUnlockedNotice');
-      document.getElementById('privCopyBtnText').textContent = t('privCopyBtnText');
-      document.getElementById('privRelockText').textContent = t('privRelockText');
-
-      document.getElementById('bioHeaderTag').textContent = t('bioHeaderTag');
-      document.getElementById('regModalTitle').textContent = t('regModalTitle');
-      document.getElementById('regModalSub').textContent = t('regModalSub');
-      document.getElementById('regSectionPersonal').textContent = t('regSectionPersonal');
-      document.getElementById('regSectionPastor').textContent = t('regSectionPastor');
-      document.getElementById('regSubmitBtn').textContent = t('regSubmitBtn');
-    }
-
-    // Tab switching
-    function setActiveTab(tab) {
-      state.activeTab = tab;
-      ['all', 'shortlisted', 'unlocked'].forEach((key) => {
-        const btn = document.getElementById(`tab-${key}`);
-        if (key === tab) {
-          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-grace-burgundy text-white shadow-2xs shrink-0 cursor-pointer';
-        } else {
-          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200 shrink-0 cursor-pointer';
+    function loadProfiles() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialProfiles));
+          return [...initialProfiles];
         }
-      });
-      renderProfiles();
+        return JSON.parse(saved);
+      } catch (e) {
+        return [...initialProfiles];
+      }
     }
 
-    function applyFilters() {
-      const q = document.getElementById('searchInput').value.trim();
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', q.length === 0);
-      renderProfiles();
+    function saveProfiles(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
     }
 
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      applyFilters();
-    }
-
-    function resetAllFilters() {
-      document.getElementById('filterGender').value = 'all';
-      document.getElementById('filterDenomination').value = 'all';
-      document.getElementById('filterAge').value = 'all';
-      document.getElementById('filterTongue').value = 'all';
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      setActiveTab('all');
-    }
-
-    // Filter profiles across all criteria
-    function getFilteredProfiles() {
-      const genderFilter = document.getElementById('filterGender').value;
-      const denomFilter = document.getElementById('filterDenomination').value;
-      const ageFilter = document.getElementById('filterAge').value;
-      const tongueFilter = document.getElementById('filterTongue').value;
-      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-
-      return state.profiles.filter((p) => {
-        if (state.activeTab === 'shortlisted' && !state.shortlistedIds.has(p.id)) return false;
-        if (state.activeTab === 'unlocked' && !state.unlockedIds.has(p.id)) return false;
-        if (genderFilter !== 'all' && p.gender !== genderFilter) return false;
-        if (denomFilter !== 'all' && p.denomination !== denomFilter) return false;
-        if (tongueFilter !== 'all' && p.motherTongue !== tongueFilter) return false;
-
-        if (ageFilter !== 'all') {
-          const [minAge, maxAge] = ageFilter.split('-').map(Number);
-          if (p.age < minAge || p.age > maxAge) return false;
-        }
-
-        if (keyword) {
-          const searchBlob = [
-            p.name,
-            p.city,
-            p.profession,
-            p.education,
-            p.denomination,
-            p.motherTongue,
-            p.church,
-            p.pastorName,
-          ]
-            .join(' ')
-            .toLowerCase();
-          if (!searchBlob.includes(keyword)) return false;
-        }
-
-        return true;
-      });
-    }
-
-    function updateCounters() {
-      document.getElementById('statTotalProfiles').textContent = state.profiles.length;
-      document.getElementById('statShortlistedCount').textContent = state.shortlistedIds.size;
-      document.getElementById('statUnlockedCount').textContent = state.unlockedIds.size;
-    }
-
-    // Render profile cards with blurred member number + separate Church & Pastor contact block
     function renderProfiles() {
-      updateCounters();
-      const grid = document.getElementById('profilesGrid');
-      const emptyState = document.getElementById('emptyState');
-      const filtered = getFilteredProfiles();
+      const profiles = loadProfiles();
+      const genderFilter = document.getElementById("filterGender").value;
+      const casteFilter = document.getElementById("filterCaste").value;
+      const denomFilter = document.getElementById("filterDenom").value;
+      const cityFilter = document.getElementById("filterCity").value.trim().toLowerCase();
 
-      document.getElementById('showingCountText').textContent =
-        state.lang === 'hi' ? `${filtered.length} प्रोफाइल दिख रही हैं` : `Showing ${filtered.length} profiles`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      grid.innerHTML = filtered
-        .map((p) => {
-          const isShortlisted = state.shortlistedIds.has(p.id);
-          const isInterestSent = state.interestSentIds.has(p.id);
-          const isUnlocked = state.unlockedIds.has(p.id);
-          const bioText = state.lang === 'hi' ? p.aboutHi : p.aboutEn;
-
-          const pastorDigits = normalizePhoneForLink(p.pastorPhone);
-          const pastorWaMsg = encodeURIComponent(
-            `Hello ${p.pastorName}, I am reaching out from GraceMatch Matrimony for church verification regarding member ${p.name} (${p.church}).`
-          );
-
-          // Member phone block: always blurred & unselectable until unlocked
-          const memberPhoneBox = isUnlocked
-            ? `<div class="mt-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
-                 <div class="min-w-0">
-                   <span class="text-[11px] font-extrabold text-emerald-800">🔓 ${t('memberUnlockedBadge')}</span>
-                   <div class="text-sm font-mono font-extrabold text-gray-900 mt-0.5 member-phone-unlocked">${p.phone}</div>
-                 </div>
-                 <button
-                   type="button"
-                   onclick="openPrivacyModal('${p.id}')"
-                   class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 transition cursor-pointer"
-                 >
-                   ${t('callMemberBtn')}
-                 </button>
-               </div>`
-            : `<div class="mt-3 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-2">
-                 <div class="min-w-0">
-                   <span class="text-[11px] font-bold text-amber-900">🔒 ${t('memberLockedBadge')}</span>
-                   <div class="text-sm font-mono font-extrabold text-gray-800 mt-0.5 member-phone-blurred" aria-hidden="true">
-                     ${maskPhoneNumber(p.phone)}
-                   </div>
-                 </div>
-                 <button
-                   type="button"
-                   onclick="openPrivacyModal('${p.id}')"
-                   class="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-grace-burgundy border border-grace-burgundy/40 text-xs font-extrabold shrink-0 shadow-2xs transition cursor-pointer"
-                 >
-                   ${t('requestContactBtn')}
-                 </button>
-               </div>`;
-
-          // Dedicated Church & Pastor verification & direct contact card block
-          const pastorVerificationBox = `
-            <div class="mt-3 p-3 rounded-2xl bg-grace-pastorBg border border-grace-pastorBorder">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] font-extrabold text-emerald-950">
-                  ⛪ ${t('pastorSectionTitle')}
-                </span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-200/90 text-emerald-950 shrink-0">
-                  ✓ ${t('pastorVerifiedBadge')}
-                </span>
-              </div>
-              <p class="text-xs font-bold text-gray-900 truncate">${p.church}</p>
-              <p class="text-xs text-gray-700 mt-0.5">
-                ${t('pastorLabel')}: <strong class="text-gray-900">${p.pastorName}</strong> •
-                <span class="font-mono font-bold text-emerald-900">${p.pastorPhone}</span>
-              </p>
-              <div class="mt-2.5 grid grid-cols-2 gap-2">
-                <a
-                  href="tel:${pastorDigits}"
-                  class="py-1.5 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold text-center transition flex items-center justify-center gap-1"
-                >
-                  <span>📞</span>
-                  <span>${t('callPastorBtn')}</span>
-                </a>
-                <a
-                  href="https://wa.me/${pastorDigits}?text=${pastorWaMsg}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="py-1.5 px-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold text-center transition flex items-center justify-center gap-1"
-                >
-                  <span>💬</span>
-                  <span>${t('whatsappPastorBtn')}</span>
-                </a>
-              </div>
-            </div>
-          `;
-
-          return `
-            <article class="bg-white rounded-3xl border border-gray-200/90 hover:border-amber-300 shadow-2xs hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between">
-              <div>
-                <!-- Header: Avatar + Identity + Compatibility Match -->
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-start gap-3.5 min-w-0">
-                    <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${p.avatarBg} text-white font-serif font-extrabold text-xl flex items-center justify-center shadow-sm shrink-0">
-                      ${getInitials(p.name)}
-                      ${
-                        p.isOnline
-                          ? '<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" title="Online"></span>'
-                          : ''
-                      }
-                    </div>
-
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <h3 class="text-base sm:text-lg font-extrabold text-gray-900 truncate">${p.name}</h3>
-                        <span class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          ✓ ${t('verifiedLabel')}
-                        </span>
-                      </div>
-
-                      <p class="text-xs font-semibold text-gray-600 mt-0.5">
-                        ${p.age} ${t('yrsLabel')} • ${p.height} • <span class="text-grace-burgundy font-bold">${p.denomination}</span>
-                      </p>
-
-                      <p class="text-[11px] text-gray-500 truncate mt-0.5">
-                        📍 ${p.city} • 🗣️ ${p.motherTongue}
-                      </p>
-                    </div>
-                  </div>
-
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-grace-lightGold border border-amber-300 text-amber-900 text-xs font-extrabold shrink-0">
-                    ✨ ${p.matchScore}${t('matchSuffix')}
-                  </span>
-                </div>
-
-                <!-- Education & Career Chips -->
-                <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                  <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800">🎓 ${p.education}</span>
-                  <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800">💼 ${p.profession}</span>
-                </div>
-
-                <!-- Short Bio -->
-                <p class="text-xs text-gray-600 mt-2.5 line-clamp-2 leading-relaxed">
-                  ${bioText}
-                </p>
-
-                <!-- Blurred Member Phone Number Box -->
-                ${memberPhoneBox}
-
-                <!-- Dedicated Church & Pastor Verification Box -->
-                ${pastorVerificationBox}
-              </div>
-
-              <!-- Primary Matrimony Action Buttons -->
-              <div class="mt-4 pt-3 border-t border-gray-100 grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onclick="toggleSendInterest('${p.id}')"
-                  class="py-2 px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center cursor-pointer ${
-                    isInterestSent
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-grace-burgundy hover:bg-grace-darkBurgundy text-white shadow-2xs'
-                  }"
-                >
-                  <span>${isInterestSent ? t('interestSentBtn') : t('sendInterestBtn')}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="toggleShortlist('${p.id}')"
-                  class="py-2 px-2 rounded-xl text-xs font-bold border transition flex items-center justify-center cursor-pointer ${
-                    isShortlisted
-                      ? 'bg-rose-50 border-rose-300 text-grace-burgundy'
-                      : 'bg-white border-gray-300 text-gray-700 hover:border-grace-burgundy'
-                  }"
-                >
-                  <span>${isShortlisted ? t('shortlistedBtn') : '🤍 ' + t('shortlistBtn')}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="openBiodataModal('${p.id}')"
-                  class="py-2 px-2 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-800 transition flex items-center justify-center cursor-pointer"
-                >
-                  ${t('viewProfileBtn')}
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    }
-
-    // ===================================================================== //
-    // INTERACTIONS: SHORTLIST, INTEREST & MEMBER NUMBER PRIVACY MODAL       //
-    // ===================================================================== //
-    function toggleShortlist(profileId) {
-      if (state.shortlistedIds.has(profileId)) {
-        state.shortlistedIds.delete(profileId);
-        showToast(t('toastRemovedShortlist'));
-      } else {
-        state.shortlistedIds.add(profileId);
-        showToast(t('toastShortlisted'));
-      }
-      renderProfiles();
-    }
-
-    function toggleSendInterest(profileId) {
-      state.interestSentIds.add(profileId);
-      showToast(t('toastInterestSent'));
-      renderProfiles();
-    }
-
-    function openPrivacyModal(profileId) {
-      const profile = state.profiles.find((p) => p.id === profileId);
-      if (!profile) return;
-
-      state.activePrivacyProfileId = profileId;
-      const isUnlocked = state.unlockedIds.has(profileId);
-
-      document.getElementById('privProfileAvatar').textContent = getInitials(profile.name);
-      document.getElementById('privProfileName').textContent = profile.name;
-      document.getElementById('privProfileMeta').textContent = `${profile.age} ${t('yrsLabel')} • ${profile.denomination} • ${profile.city}`;
-
-      const phoneEl = document.getElementById('privPhoneNumberDisplay');
-      const statusEl = document.getElementById('privPhoneStatusLabel');
-      const lockedActions = document.getElementById('privLockedActions');
-      const unlockedActions = document.getElementById('privUnlockedActions');
-
-      if (isUnlocked) {
-        statusEl.textContent = t('privPhoneUnlockedLabel');
-        statusEl.className = 'text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1';
-        phoneEl.textContent = profile.phone;
-        phoneEl.className = 'text-xl font-mono font-extrabold text-emerald-900 tracking-wider py-1 member-phone-unlocked';
-        lockedActions.classList.add('hidden');
-        unlockedActions.classList.remove('hidden');
-
-        const memberDigits = normalizePhoneForLink(profile.phone);
-        const waText = encodeURIComponent(`Hello ${profile.name}, we connected via GraceMatch Christian Matrimony!`);
-        document.getElementById('privWhatsappLink').href = `https://wa.me/${memberDigits}?text=${waText}`;
-      } else {
-        statusEl.textContent = t('privPhoneLockedLabel');
-        statusEl.className = 'text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1';
-        phoneEl.textContent = maskPhoneNumber(profile.phone);
-        phoneEl.className = 'text-xl font-mono font-extrabold text-gray-900 tracking-wider py-1 member-phone-blurred';
-        lockedActions.classList.remove('hidden');
-        unlockedActions.classList.add('hidden');
-      }
-
-      document.getElementById('privacyModalBackdrop').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function sendInterestFromPrivacyModal() {
-      if (!state.activePrivacyProfileId) return;
-      state.interestSentIds.add(state.activePrivacyProfileId);
-      renderProfiles();
-      showToast(t('toastInterestSent'));
-    }
-
-    function simulateAcceptAndUnlock() {
-      if (!state.activePrivacyProfileId) return;
-      state.interestSentIds.add(state.activePrivacyProfileId);
-      state.unlockedIds.add(state.activePrivacyProfileId);
-      renderProfiles();
-      openPrivacyModal(state.activePrivacyProfileId);
-      showToast(t('toastUnlocked'));
-    }
-
-    function relockContactForDemo() {
-      if (!state.activePrivacyProfileId) return;
-      state.unlockedIds.delete(state.activePrivacyProfileId);
-      renderProfiles();
-      openPrivacyModal(state.activePrivacyProfileId);
-      showToast(t('toastRelocked'));
-    }
-
-    function copyUnlockedPhone() {
-      const profile = state.profiles.find((p) => p.id === state.activePrivacyProfileId);
-      if (!profile || !state.unlockedIds.has(profile.id)) return;
-      const temp = document.createElement('input');
-      temp.value = profile.phone;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast(t('toastCopied'));
-    }
-
-    // ===================================================================== //
-    // FULL BIODATA MODAL                                                    //
-    // ===================================================================== //
-    function openBiodataModal(profileId) {
-      const p = state.profiles.find((item) => item.id === profileId);
-      if (!p) return;
-
-      state.activeBiodataProfileId = profileId;
-      const isUnlocked = state.unlockedIds.has(p.id);
-      const isInterestSent = state.interestSentIds.has(p.id);
-      const pastorDigits = normalizePhoneForLink(p.pastorPhone);
-      const pastorWaMsg = encodeURIComponent(
-        `Hello ${p.pastorName}, I am contacting from GraceMatch Matrimony for verification of ${p.name} (${p.church}).`
-      );
-
-      document.getElementById('bioProfileName').textContent = `${p.name} (${p.age} ${t('yrsLabel')}, ${p.height})`;
-
-      const body = document.getElementById('biodataModalBody');
-      body.innerHTML = `
-        <!-- Church & Pastor Verification Box -->
-        <div class="p-4 rounded-2xl bg-grace-pastorBg border border-grace-pastorBorder space-y-2 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-emerald-950 text-sm">⛪ ${t('pastorSectionTitle')}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-200 text-emerald-950">✓ ${t('pastorVerifiedBadge')}</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-800">
-            <div><strong>Denomination:</strong> ${p.denomination}</div>
-            <div><strong>Church:</strong> ${p.church}</div>
-            <div><strong>${t('pastorLabel')}:</strong> ${p.pastorName}</div>
-            <div><strong>Pastor Phone:</strong> <span class="font-mono font-bold text-emerald-950">${p.pastorPhone}</span></div>
-          </div>
-          <div class="pt-1 flex flex-wrap gap-2">
-            <a href="tel:${pastorDigits}" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
-              📞 ${t('callPastorBtn')}
-            </a>
-            <a href="https://wa.me/${pastorDigits}?text=${pastorWaMsg}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold transition">
-              💬 ${t('whatsappPastorBtn')}
-            </a>
-          </div>
-        </div>
-
-        <!-- Education & Career -->
-        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-1.5 text-xs">
-          <div class="font-extrabold text-gray-900 text-sm">🎓 ${state.lang === 'hi' ? 'शिक्षा व करियर' : 'Education & Career'}</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-gray-800">
-            <div><strong>Education:</strong> ${p.education}</div>
-            <div><strong>Profession:</strong> ${p.profession}</div>
-            <div><strong>Mother Tongue:</strong> ${p.motherTongue}</div>
-            <div><strong>City:</strong> ${p.city}</div>
-          </div>
-        </div>
-
-        <!-- About, Family & Partner Expectations -->
-        <div class="space-y-2 text-xs text-gray-700 leading-relaxed">
-          <h4 class="font-extrabold text-gray-900 text-sm">${state.lang === 'hi' ? 'व्यक्तिगत परिचय' : 'About Member'}</h4>
-          <p>${state.lang === 'hi' ? p.aboutHi : p.aboutEn}</p>
-          <h4 class="font-extrabold text-gray-900 text-sm pt-2">${state.lang === 'hi' ? 'पारिवारिक पृष्ठभूमि' : 'Family Background'}</h4>
-          <p>${state.lang === 'hi' ? p.familyHi : p.familyEn}</p>
-          <h4 class="font-extrabold text-gray-900 text-sm pt-2">${state.lang === 'hi' ? 'जीवनसाथी की अपेक्षा' : 'Partner Preference'}</h4>
-          <p>${p.partnerPref}</p>
-        </div>
-
-        <!-- Blurred Member Number Section inside Full Biodata -->
-        <div class="p-4 rounded-2xl border ${isUnlocked ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} flex items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-extrabold ${isUnlocked ? 'text-emerald-800' : 'text-amber-900'}">
-              ${isUnlocked ? '🔓 ' + t('memberUnlockedBadge') : '🔒 ' + t('memberLockedBadge')}
-            </div>
-            <div class="text-base font-mono font-extrabold text-gray-900 mt-0.5 ${isUnlocked ? 'member-phone-unlocked' : 'member-phone-blurred'}">
-              ${isUnlocked ? p.phone : maskPhoneNumber(p.phone)}
-            </div>
-          </div>
-          <button
-            type="button"
-            onclick="closeModal('biodataModalBackdrop'); openPrivacyModal('${p.id}')"
-            class="px-3.5 py-2 rounded-xl bg-grace-burgundy text-white text-xs font-extrabold shadow-2xs cursor-pointer"
-          >
-            ${isUnlocked ? t('callMemberBtn') : t('requestContactBtn')}
-          </button>
-        </div>
-      `;
-
-      const footer = document.getElementById('biodataModalFooter');
-      footer.innerHTML = `
-        <button
-          type="button"
-          onclick="toggleSendInterest('${p.id}'); openBiodataModal('${p.id}')"
-          class="flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold text-white transition cursor-pointer ${
-            isInterestSent ? 'bg-emerald-600' : 'bg-grace-burgundy hover:bg-grace-darkBurgundy'
-          }"
-        >
-          ${isInterestSent ? t('interestSentBtn') : t('sendInterestBtn')}
-        </button>
-        <button
-          type="button"
-          onclick="closeModal('biodataModalBackdrop'); openPrivacyModal('${p.id}')"
-          class="flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 transition cursor-pointer"
-        >
-          ${isUnlocked ? '🔓 ' + t('callMemberBtn') : '🔒 ' + t('requestContactBtn')}
-        </button>
-      `;
-
-      document.getElementById('biodataModalBackdrop').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // ===================================================================== //
-    // REGISTER / CREATE PROFILE WITH CHURCH & PASTOR DETAILS                //
-    // ===================================================================== //
-    function openRegisterModal() {
-      document.getElementById('registerModalBackdrop').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function handleCreateProfile(event) {
-      event.preventDefault();
-      try {
-        const name = document.getElementById('regName').value.trim();
-        const gender = document.getElementById('regGender').value;
-        const age = parseInt(document.getElementById('regAge').value, 10) || 28;
-        const height = document.getElementById('regHeight').value.trim() || "5'8\"";
-        const denomination = document.getElementById('regDenom').value;
-        const city = document.getElementById('regCity').value.trim();
-        const motherTongue = document.getElementById('regTongue').value;
-        const profession = document.getElementById('regProfession').value.trim();
-        const rawPhone = document.getElementById('regPhone').value.trim();
-        const church = document.getElementById('regChurch').value.trim();
-        const pastorName = document.getElementById('regPastorName').value.trim();
-        const rawPastorPhone = document.getElementById('regPastorPhone').value.trim();
-        const about =
-          document.getElementById('regAbout').value.trim() ||
-          'Christ-centered, family-oriented member seeking a blessed lifelong partnership.';
-
-        const formattedMemberPhone = rawPhone.startsWith('+') ? rawPhone : `+91 ${rawPhone}`;
-        const formattedPastorPhone = rawPastorPhone.startsWith('+') ? rawPastorPhone : `+91 ${rawPastorPhone}`;
-
-        const newProfile = {
-          id: 'gm-' + Date.now(),
-          name,
-          gender,
-          age,
-          height,
-          denomination,
-          motherTongue,
-          education: 'Graduate / Post-Graduate',
-          profession,
-          income: '₹12 LPA',
-          city,
-          matchScore: 97,
-          isVerified: true,
-          isOnline: true,
-          phone: formattedMemberPhone,
-          church,
-          pastorName,
-          pastorPhone: formattedPastorPhone,
-          avatarBg: 'from-grace-burgundy to-amber-600',
-          aboutHi: about,
-          aboutEn: about,
-          familyHi: 'विश्वास व पारिवारिक मूल्यों को महत्व देने वाला क्रिश्चियन परिवार।',
-          familyEn: 'Christian family grounded in faith, respect, and warm values.',
-          partnerPref: 'Looking for a caring, faith-centered Christian life partner.',
-        };
-
-        state.profiles.unshift(newProfile);
-        event.target.reset();
-        closeModal('registerModalBackdrop');
-        setActiveTab('all');
-        showToast(t('toastProfileCreated'));
-      } catch (err) {
-        console.error('Error creating profile:', err);
-      }
-    }
-
-    function closeModal(backdropId) {
-      document.getElementById(backdropId).classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function handleBackdropClose(event, backdropId) {
-      if (event.target.id === backdropId) {
-        closeModal(backdropId);
-      }
-    }
-
-    // Boot application on DOM load
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        applyLocalizedTexts();
-        renderProfiles();
-      } catch (err) {
-        console.error('Initialization failed:', err);
-      }
-    });
-  </script>
-</body>
-</html>
-```
+      const filtered = profiles.filter((p) => {
+        const matchGender = genderFilter === "ALL" || p.gender === genderFilter;
+        const matchCaste = casteFilter === "ALL" || p.caste === casteFilter;
+        const matchDenom = denomFilter
