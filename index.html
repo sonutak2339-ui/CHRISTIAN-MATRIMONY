@@ -331,4 +331,141 @@
       const filtered = profiles.filter((p) => {
         const matchGender = genderFilter === "ALL" || p.gender === genderFilter;
         const matchCaste = casteFilter === "ALL" || p.caste === casteFilter;
-        const matchDenom = denomFilter
+        const matchDenom = denomFilter === "ALL" || p.denom === denomFilter;
+        const matchCity = !cityFilter || p.city.toLowerCase().includes(cityFilter);
+        return matchGender && matchCaste && matchDenom && matchCity;
+      });
+
+      document.getElementById("profileCount").textContent = `कुल प्रोफ़ाइल: ${filtered.length}`;
+      const grid = document.getElementById("profilesGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-xl p-8 text-center text-slate-500 border">इस फ़िल्टर के अनुसार कोई प्रोफ़ाइल नहीं मिली।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => `
+        <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${p.gender === "Bride" ? "bg-rose-100 text-rose-800" : "bg-sky-100 text-sky-800"}">
+                ${p.gender === "Bride" ? "वधू (Bride)" : "वर (Groom)"} • ${p.age} वर्ष
+              </span>
+              <span class="text-xs font-semibold text-indigo-900 bg-indigo-50 px-2.5 py-1 rounded-full">${p.denom}</span>
+            </div>
+
+            <div class="flex items-center gap-3 mb-2.5">
+              ${p.photo
+                ? `<img src="${p.photo}" alt="${p.codeName}" class="w-14 h-14 rounded-full object-cover border border-slate-300 shrink-0" />`
+                : `<div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-900 flex items-center justify-center font-bold text-lg shrink-0">${p.gender === "Bride" ? "👩" : "👨"}</div>`
+              }
+              <div>
+                <h3 class="text-base font-bold text-slate-900">${p.codeName} <span class="text-xs font-normal text-slate-400">(${p.id})</span></h3>
+                <p class="text-xs font-medium text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-0.5">कास्ट: ${p.caste || "उल्लिखित नहीं"}</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 mt-1"><strong>शिक्षा/पेशा:</strong> ${p.edu}</p>
+            <p class="text-xs text-slate-600 mt-0.5"><strong>स्थान:</strong> ${p.city}</p>
+            <p class="text-xs text-slate-600 mt-0.5"><strong>चर्च:</strong> ${p.church || "उल्लिखित नहीं"}</p>
+            <p class="text-xs text-slate-600 mt-0.5"><strong>पास्टर:</strong> ${p.pastor || "उल्लिखित नहीं"}</p>
+            <p class="text-xs text-slate-500 mt-1"><strong>संपर्क विवरण:</strong> <span class="italic">गोपनीय / छिपा हुआ (Hidden)</span></p>
+
+            <p class="text-sm text-slate-700 mt-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              ${p.bio}
+            </p>
+          </div>
+
+          <button onclick="openContactModal('${p.id}', '${p.codeName}')" class="mt-4 w-full bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-semibold py-2.5 rounded-xl transition cursor-pointer">
+            संपर्क अनुरोध भेजें
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function resetFilters() {
+      document.getElementById("filterGender").value = "ALL";
+      document.getElementById("filterCaste").value = "ALL";
+      document.getElementById("filterDenom").value = "ALL";
+      document.getElementById("filterCity").value = "";
+      renderProfiles();
+    }
+
+    function openModal() {
+      const m = document.getElementById("joinModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeModal() {
+      const m = document.getElementById("joinModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function readImageAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMemberSubmit(e) {
+      e.preventDefault();
+      const profiles = loadProfiles();
+      const nextNum = 100 + profiles.length + 1;
+      const fileInput = document.getElementById("mPhoto");
+      const photoData = fileInput && fileInput.files && fileInput.files[0]
+        ? await readImageAsDataUrl(fileInput.files[0])
+        : "";
+
+      const newProfile = {
+        id: "GCM-" + nextNum,
+        codeName: "Member #" + nextNum,
+        gender: document.getElementById("mGender").value,
+        age: document.getElementById("mAge").value,
+        caste: document.getElementById("mCaste").value,
+        denom: document.getElementById("mDenom").value,
+        church: document.getElementById("mChurch").value.trim(),
+        pastor: document.getElementById("mPastor").value.trim(),
+        photo: photoData,
+        edu: document.getElementById("mEdu").value.trim(),
+        city: document.getElementById("mCity").value.trim(),
+        bio: document.getElementById("mBio").value.trim() || "Christian matrimony profile."
+      };
+
+      profiles.unshift(newProfile);
+      saveProfiles(profiles);
+      document.getElementById("joinForm").reset();
+      closeModal();
+      renderProfiles();
+      alert("आपकी प्रोफ़ाइल जोड़ दी गई है। सुरक्षा के लिए व्यक्तिगत नाम और मोबाइल नंबर सार्वजनिक रूप से छिपा रखे गए हैं।");
+    }
+
+    function openContactModal(id, codeName) {
+      document.getElementById("contactTargetText").textContent = `${codeName} (${id}) के लिए संपर्क अनुरोध। उनकी निजी जानकारी सीधे प्रदर्शित नहीं की जाती।`;
+      const m = document.getElementById("contactModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeContactModal() {
+      const m = document.getElementById("contactModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function handleContactRequest(e) {
+      e.preventDefault();
+      alert("आपका संपर्क अनुरोध दर्ज कर लिया गया है।");
+      e.target.reset();
+      closeContactModal();
+    }
+
+    renderProfiles();
+  </script>
+</body>
+</html>
